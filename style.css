@@ -1,0 +1,94 @@
+@font-face { font-family: Tag; src: url(fonts/tag.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Body; src: url(fonts/body.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* Change --paint to change the accent color everywhere */
+:root {
+  --paint: #ff5a1f;
+  --night: #0b0b17;
+  --panel: #19182b;
+  --text: #f3f0ff;
+  --soft: #b5b0cf;
+  --gap: clamp(1.25rem, 5vw, 4rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--night); color: var(--text); font: 1.0625rem/1.55 Body, system-ui, sans-serif; overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+h1, h2 { font-family: Tag, cursive; font-weight: 400; line-height: .95; color: var(--paint); text-wrap: balance; }
+h2 { font-size: clamp(3rem, 9vw, 6.5rem); }
+h3 { font-size: 1.0625rem; font-weight: 700; }
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--text); color: var(--night); padding: .75rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+.wrap { max-width: 76rem; margin: 0 auto; padding: 0 var(--gap); }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { background: var(--paint); color: var(--night); border: 2px solid var(--paint); font-weight: 700; text-decoration: none; padding: .7rem 1.25rem; border-radius: .4rem; transition: transform .15s; }
+.btn.ghost { background: var(--night); color: var(--text); border-color: var(--soft); }
+.btn:hover { transform: rotate(-2deg) scale(1.04); }
+
+/* Intro */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: var(--gap); padding-bottom: 5.5rem; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.hero-text { position: relative; max-width: 100%; }
+.hero h1 { font-size: clamp(5rem, min(25vw, 40vh), 23rem); line-height: .85; margin-left: -.04em; transform: rotate(-4deg); transform-origin: left bottom; }
+.lead { font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.4; max-width: 32ch; margin: 1.5rem 0; }
+.planet { position: absolute; right: -6vw; top: 50%; width: min(100vh, 64vw); height: auto; translate: 0 -54%; animation: turn 240s linear infinite; -webkit-mask: radial-gradient(closest-side, #000 84%, transparent); mask: radial-gradient(closest-side, #000 84%, transparent); pointer-events: none; }
+@keyframes turn { to { rotate: 360deg; } }
+#paint { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hint { position: absolute; left: var(--gap); bottom: 1.5rem; color: var(--soft); }
+.hint button { font: inherit; color: var(--text); background: none; border: 0; text-decoration: underline; padding: .5rem; cursor: pointer; }
+
+/* Featured games */
+.game { max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--gap); }
+.clip { position: relative; aspect-ratio: 16 / 9; background: var(--panel); border-radius: .6rem; overflow: hidden; }
+.clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clip.fit { background: var(--night); }
+.clip.fit img { object-fit: contain; }
+.clip.high img { object-position: 50% 80%; }
+.game h2 { position: relative; width: fit-content; margin-top: -.45em; margin-left: clamp(0rem, 3vw, 2.5rem); rotate: -3deg; text-shadow: 0 0 .12em var(--night), 0 .04em 0 var(--night), .04em 0 0 var(--night), -.04em 0 0 var(--night), 0 -.04em 0 var(--night); }
+.meta { margin-top: 1.25rem; font-size: 1.2rem; font-weight: 600; }
+.story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2.5rem; margin: 1.5rem 0; }
+.story p { color: var(--soft); max-width: 42ch; }
+.team { color: var(--soft); margin-bottom: 1.5rem; }
+.strip { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.75rem; }
+.strip img { height: clamp(5.5rem, 12.5vw, 10rem); width: auto; border-radius: .4rem; }
+
+/* Other projects */
+#more, .about { padding-top: clamp(4rem, 9vw, 7rem); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 1.25rem; margin-top: 2.5rem; }
+.next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 2.5rem; align-items: center; margin-top: 2.5rem; }
+.next p { color: var(--soft); max-width: 42ch; margin-bottom: 1.25rem; }
+.next .sub { margin-top: 0; }
+.note { color: var(--soft); margin-top: .75rem; }
+.card { color: var(--soft); text-decoration: none; }
+.card strong { display: block; color: var(--text); font-size: 1.25rem; }
+.shot { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--panel); border-radius: .6rem; overflow: hidden; margin-bottom: .9rem; transition: rotate .2s; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shot .pixel { image-rendering: pixelated; object-fit: contain; }
+.card:hover .shot { rotate: -2deg; }
+.card:hover strong { color: var(--paint); }
+.sub { font-size: 1.6rem; margin: 3.5rem 0 1rem; }
+.tools { list-style: none; padding: 0; color: var(--soft); }
+.tools li { padding: .6rem 0; }
+.tools a { color: var(--text); font-weight: 700; margin-right: .5rem; text-decoration-color: var(--paint); text-underline-offset: .25em; }
+
+/* About and contact */
+.about p { font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.45; max-width: 46ch; margin-top: 1.5rem; }
+footer { padding-top: clamp(4rem, 9vw, 7rem) !important; padding-bottom: 5rem !important; }
+.big-link { display: inline-block; margin-top: 1.5rem; font-size: clamp(1.15rem, 3.4vw, 2.2rem); font-weight: 700; text-decoration-color: var(--paint); text-underline-offset: .25em; overflow-wrap: anywhere; }
+
+/* Phones */
+@media (max-width: 700px) {
+  .planet { width: 120vw; right: -28vw; top: 36%; }
+  .hero h1 { font-size: 29vw; }
+}
+
+/* People who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+}

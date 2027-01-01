@@ -2,3 +2,10 @@ node_modules/
 .env
 leads.json
 .DS_Store
+
+# Big original recordings and Blender files stay on my computer only
+*.mov
+*.blend
+media/2026-*.mp4
+media/PC part 1.mp4
+media/final_cycles.png
