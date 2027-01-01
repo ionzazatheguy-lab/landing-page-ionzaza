@@ -26,14 +26,14 @@ const wall = document.getElementById("wall");
 const canvas = document.getElementById("paint");
 const clean = document.getElementById("clean");
 const ctx = canvas.getContext("2d");
-const color = getComputedStyle(document.documentElement).getPropertyValue("--paint");
+const cans = ["#d8ff1f", "#5a1fd1", "#ff8fcf", "#0a12b0", "#ffffff"]; // spray colors
+let can = 0;
 let last = null;
 
 function resize() {
   if (canvas.width === wall.clientWidth && canvas.height === wall.clientHeight) return;
   canvas.width = wall.clientWidth;
   canvas.height = wall.clientHeight;
-  ctx.fillStyle = color;
   clean.hidden = true;
 }
 
@@ -55,6 +55,7 @@ function spot(e) {
 wall.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 || e.target.closest("a, button")) return;
   last = spot(e);
+  ctx.fillStyle = cans[can++ % cans.length]; // new color for each stroke
   if (e.pointerType === "mouse") puff(last.x, last.y);
 });
 addEventListener("pointermove", (e) => {
